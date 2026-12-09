@@ -1,0 +1,6 @@
+{
+  "name": "FolioCraft",
+  "description": "Freelancer portfolio builder for student creators, early-career designers, and developers with live preview, custom templates, scannable QR sharing, and AI editorial feedback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

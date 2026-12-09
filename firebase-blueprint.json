@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private authenticated freelancer account record containing PII and active published slug pointer.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "activeSlug": {
+          "type": "string",
+          "maxLength": 48,
+          "pattern": "^(|[a-z0-9][a-z0-9-]{1,46}[a-z0-9])$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "activeSlug", "createdAt", "updatedAt"]
+    },
+    "WorkspaceDraft": {
+      "title": "WorkspaceDraft",
+      "description": "Private freelancer workspace containing unpublished draft profile, education, experience, skills, social links, and theme customization.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "maxLength": 48,
+          "pattern": "^(|[a-z0-9][a-z0-9-]{1,46}[a-z0-9])$"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "profile": {
+          "type": "object",
+          "properties": {
+            "fullName": { "type": "string", "maxLength": 100 },
+            "headline": { "type": "string", "maxLength": 140 },
+            "bio": { "type": "string", "maxLength": 2000 },
+            "location": { "type": "string", "maxLength": 100 },
+            "avatarUrl": { "type": "string", "maxLength": 500 },
+            "publicEmail": { "type": "string", "maxLength": 254 },
+            "availability": { "type": "string", "maxLength": 80 },
+            "socialLinks": { "type": "object" },
+            "skills": { "type": "array" },
+            "education": { "type": "array" },
+            "experience": { "type": "array" }
+          },
+          "required": ["fullName", "headline", "bio", "location", "avatarUrl", "publicEmail", "availability", "socialLinks", "skills", "education", "experience"]
+        },
+        "customization": {
+          "type": "object",
+          "properties": {
+            "templateId": { "type": "string", "enum": ["developer", "designer", "freelancer", "general"] },
+            "accentId": { "type": "string", "enum": ["indigo", "cobalt", "violet", "emerald"] },
+            "fontPairId": { "type": "string", "enum": ["editorial", "geometric", "technical"] }
+          },
+          "required": ["templateId", "accentId", "fontPairId"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastPublishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "slug", "isPublished", "profile", "customization", "createdAt", "updatedAt"]
+    },
+    "DraftProject": {
+      "title": "DraftProject",
+      "description": "Private draft portfolio project owned by a freelancer inside their workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 2500 },
+        "technologies": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "liveUrl": { "type": "string", "maxLength": 300 },
+        "featured": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "description", "technologies", "imageUrl", "githubUrl", "liveUrl", "featured", "order", "createdAt", "updatedAt"]
+    },
+    "PublishedPortfolio": {
+      "title": "PublishedPortfolio",
+      "description": "Publicly readable published portfolio snapshot keyed by unique URL slug.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9][a-z0-9-]{1,46}[a-z0-9]$"
+        },
+        "isPublished": { "type": "boolean" },
+        "profile": { "type": "object" },
+        "customization": { "type": "object" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "slug", "isPublished", "profile", "customization", "publishedAt", "updatedAt"]
+    },
+    "PublishedProject": {
+      "title": "PublishedProject",
+      "description": "Published project card displayed on a public portfolio.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "portfolioSlug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9][a-z0-9-]{1,46}[a-z0-9]$"
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 2500 },
+        "technologies": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "liveUrl": { "type": "string", "maxLength": 300 },
+        "featured": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "portfolioSlug", "title", "description", "technologies", "imageUrl", "githubUrl", "liveUrl", "featured", "order", "createdAt", "updatedAt"]
+    },
+    "UploadedMedia": {
+      "title": "UploadedMedia",
+      "description": "Compressed portfolio avatar or project cover image stored in Cloud Firestore for cross-system access.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": { "type": "string", "enum": ["avatar", "project"] },
+        "dataUrl": {
+          "type": "string",
+          "maxLength": 800000,
+          "pattern": "^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kind", "dataUrl", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account metadata with PII isolation."
+    },
+    "/workspaces/{userId}": {
+      "schema": { "$ref": "#/entities/WorkspaceDraft" },
+      "description": "Private draft workspace state for profile, customization, and publication controls."
+    },
+    "/workspaces/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/DraftProject" },
+      "description": "Private draft portfolio projects under a user workspace."
+    },
+    "/portfolios/{slug}": {
+      "schema": { "$ref": "#/entities/PublishedPortfolio" },
+      "description": "Published public portfolio snapshot addressed by unique slug."
+    },
+    "/portfolios/{slug}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/PublishedProject" },
+      "description": "Published projects belonging to a public portfolio."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/UploadedMedia" },
+      "description": "Uploaded portrait and project cover images keyed by unguessable mediaId."
+    }
+  }
+}
